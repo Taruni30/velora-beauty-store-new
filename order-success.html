@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed | VELORA</title>
+    <link rel="stylesheet" href="../static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        .success-page {
+            min-height: 75vh;
+            background: #F8EFEB;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+            text-align: center;
+            color: #594044;
+        }
+
+        .success-card {
+            max-width: 600px;
+            width: 100%;
+            background: #FFFAF8;
+            padding: 55px 30px;
+            border: 1px solid #E8CBCD;
+        }
+
+        .success-icon {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #E8CBCD;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 35px;
+        }
+
+        .success-card h1 {
+            font: 400 42px Georgia, serif;
+            margin: 15px 0;
+        }
+
+        .success-card p {
+            line-height: 1.8;
+            color: #8C6B6D;
+        }
+
+        .order-number {
+            background: #F8EFEB;
+            padding: 18px;
+            margin: 25px 0;
+        }
+
+        .order-number strong {
+            display: block;
+            margin-top: 8px;
+            letter-spacing: 2px;
+        }
+
+        .success-card .primary-btn {
+            display: inline-flex;
+            margin-top: 20px;
+            padding: 15px 30px;
+        }
+
+        @media(max-width: 520px) {
+            .success-card {
+                padding: 40px 20px;
+            }
+
+            .success-card h1 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="announcement">
+        <span class="announcement-star">✳</span>
+        THANK YOU FOR CHOOSING VELORA
+        <span class="announcement-star">✳</span>
+    </div>
+
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">VELORA
+                <small>LITTLE LUXURIES. EVERYDAY RITUALS.</small>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#shop">Shop</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="success-page">
+        <div class="success-card">
+
+            <div class="success-icon">✓</div>
+
+            <p class="eyebrow">A LITTLE LUXURY IS ON ITS WAY</p>
+
+            <h1>Order Confirmed!</h1>
+
+            <p id="thankYouMessage">
+                Thank you for shopping with VELORA.
+            </p>
+
+            <div class="order-number">
+                Your Order ID
+                <strong id="orderId">VELORA</strong>
+            </div>
+
+            <p>
+                We hope every little ritual makes you feel special.
+            </p>
+
+            <a href="index.html" class="primary-btn">
+                CONTINUE SHOPPING →
+            </a>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-bottom">
+            <span>© 2026 VELORA. ALL RIGHTS RESERVED.</span>
+            <span>MADE WITH LOVE ✳</span>
+        </div>
+    </footer>
+
+    <script>
+        const orderId = sessionStorage.getItem("veloraOrderId");
+        const customerName = sessionStorage.getItem("veloraCustomerName");
+
+        document.getElementById("orderId").textContent = orderId || "VELORA";
+
+        if (customerName) {
+            document.getElementById("thankYouMessage").textContent =
+                `Thank you, ${customerName}, for shopping with VELORA. Your demo order has been placed successfully!`;
+        }
+    </script>
+
+</body>
+</html>

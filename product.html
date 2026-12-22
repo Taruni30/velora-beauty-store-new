@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Details | VELORA</title>
+
+    <link rel="stylesheet" href="../static/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background: #F8EFEB;
+            color: #594044;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .product-topbar {
+            background: #C58F96;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .product-header {
+            background: #F8EFEB;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #E8CBCD;
+        }
+
+        .product-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            letter-spacing: 5px;
+            color: #594044;
+            text-decoration: none;
+        }
+
+        .product-header a:last-child {
+            color: #594044;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .product-detail-page {
+            max-width: 1250px;
+            margin: 65px auto;
+            padding: 0 6%;
+        }
+
+        .product-detail-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 75px;
+            align-items: center;
+        }
+
+        .product-detail-image {
+            background: #E8CBCD;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .product-detail-image img {
+            width: 100%;
+            height: 560px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .detail-category {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 11px;
+            color: #A66F75;
+        }
+
+        .product-detail-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 45px;
+            font-weight: 500;
+            margin: 15px 0;
+            color: #594044;
+        }
+
+        .detail-price {
+            font-size: 23px;
+            font-weight: 600;
+            margin: 15px 0 5px;
+        }
+
+        .detail-size {
+            color: #94777A;
+            font-size: 13px;
+        }
+
+        .detail-description {
+            font-size: 15px;
+            line-height: 1.9;
+            margin: 25px 0;
+            color: #725B5E;
+        }
+
+        .product-detail-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .detail-benefits {
+            padding-left: 20px;
+            line-height: 2;
+            font-size: 14px;
+            color: #725B5E;
+        }
+
+        .detail-usage,
+        .detail-suitable {
+            margin-top: 25px;
+        }
+
+        .detail-usage p,
+        .detail-suitable p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #725B5E;
+        }
+
+        .detail-add-button {
+            width: 100%;
+            padding: 17px;
+            margin-top: 25px;
+            border: none;
+            background: #A66F75;
+            color: white;
+            font-size: 14px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .detail-add-button:hover {
+            background: #594044;
+        }
+
+        .back-to-shop {
+            display: inline-block;
+            margin-top: 22px;
+            text-decoration: none;
+            color: #A66F75;
+            font-size: 13px;
+        }
+
+        .product-footer {
+            background: #594044;
+            color: #F8EFEB;
+            text-align: center;
+            padding: 30px 15px;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .product-not-found {
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        @media (max-width: 768px) {
+            .product-detail-layout {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .product-detail-image img {
+                height: 350px;
+            }
+
+            .product-detail-content h1 {
+                font-size: 34px;
+            }
+
+            .product-detail-page {
+                margin: 35px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="product-topbar">
+        LITTLE LUXURIES, EVERYDAY RITUALS
+    </div>
+
+    <header class="product-header">
+        <a href="index.html" class="product-logo">VELORA</a>
+
+        <a href="cart.html">
+            My Bag (<span id="cartCount">0</span>)
+        </a>
+    </header>
+
+    <main class="product-detail-page">
+
+        <div id="productDetails">
+            <p style="text-align:center; padding:80px;">
+                Loading product...
+            </p>
+        </div>
+
+    </main>
+
+    <footer class="product-footer">
+        VELORA — LITTLE LUXURIES. EVERYDAY RITUALS.
+    </footer>
+
+    <script src="../static/script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | VELORA</title>
+    <link rel="stylesheet" href="../static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        .checkout-page {
+            background: #F8EFEB;
+            min-height: 80vh;
+            padding: 55px 7%;
+            color: #594044;
+        }
+
+        .checkout-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .checkout-heading h1 {
+            font: 400 clamp(36px, 5vw, 48px) Georgia, serif;
+            margin: 12px 0;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 45px;
+            max-width: 1150px;
+            margin: auto;
+            align-items: start;
+        }
+
+        .checkout-form,
+        .checkout-order {
+            background: #FFFAF8;
+            padding: 30px;
+        }
+
+        .checkout-form h2,
+        .checkout-order h2 {
+            font: 400 26px Georgia, serif;
+            margin-bottom: 25px;
+        }
+
+        .checkout-form label {
+            display: block;
+            margin: 17px 0 8px;
+            font-size: 13px;
+        }
+
+        .checkout-form input,
+        .checkout-form textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #E8CBCD;
+            background: white;
+            font: inherit;
+        }
+
+        .checkout-form textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .checkout-order {
+            background: #E8CBCD;
+            height: fit-content;
+        }
+
+        .checkout-product,
+        .checkout-total {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #C58F96;
+            font-size: 13px;
+        }
+
+        .checkout-total {
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .place-order {
+            width: 100%;
+            margin-top: 25px;
+            padding: 16px;
+            background: #594044;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .place-order:hover {
+            background: #A66F75;
+        }
+
+        .place-order:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .checkout-message {
+            margin-top: 15px;
+            color: #594044;
+            font-size: 12px;
+        }
+
+        @media(max-width: 768px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .checkout-page {
+                padding: 40px 5%;
+            }
+
+            .checkout-form,
+            .checkout-order {
+                padding: 23px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="announcement">
+        <span class="announcement-star">✳</span>
+        YOUR BEAUTY RITUAL IS JUST A STEP AWAY
+        <span class="announcement-star">✳</span>
+    </div>
+
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">VELORA
+                <small>LITTLE LUXURIES. EVERYDAY RITUALS.</small>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html#home">Home</a>
+                <a href="index.html#shop">Shop</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="cart.html" class="cart-link">Back to Bag</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="checkout-page">
+
+        <div class="checkout-heading">
+            <p class="eyebrow">ALMOST YOURS</p>
+            <h1>Complete Your Order</h1>
+            <p>A little luxury is on its way.</p>
+        </div>
+
+        <div class="checkout-layout">
+
+            <form class="checkout-form" id="checkoutForm">
+                <h2>Delivery Details</h2>
+
+                <label for="customerName">Full Name</label>
+                <input type="text" id="customerName" required
+                       autocomplete="name" placeholder="Enter your full name">
+
+                <label for="customerEmail">Email Address</label>
+                <input type="email" id="customerEmail" required
+                       autocomplete="email" placeholder="Enter your email">
+
+                <label for="customerPhone">Phone Number</label>
+                <input type="tel" id="customerPhone" required
+                       pattern="[0-9]{10}" maxlength="10"
+                       autocomplete="tel" placeholder="10-digit mobile number">
+
+                <label for="customerAddress">Delivery Address</label>
+                <textarea id="customerAddress" required
+                          autocomplete="street-address"
+                          placeholder="House number, street, area"></textarea>
+
+                <label for="customerCity">City</label>
+                <input type="text" id="customerCity" required
+                       autocomplete="address-level2" placeholder="Your city">
+
+                <label for="customerPin">PIN Code</label>
+                <input type="text" id="customerPin" required
+                       pattern="[0-9]{6}" maxlength="6"
+                       autocomplete="postal-code" placeholder="6-digit PIN code">
+
+                <button type="submit" class="place-order" id="placeOrderBtn">
+                    PLACE MY ORDER
+                </button>
+
+                <p class="checkout-message" id="checkoutMessage">
+                    This is a demonstration checkout. No payment will be collected.
+                </p>
+            </form>
+
+            <section class="checkout-order">
+                <h2>Your Order</h2>
+
+                <div id="checkoutProducts"></div>
+
+                <div class="checkout-total">
+                    <span>Total</span>
+                    <span id="checkoutTotal">₹0</span>
+                </div>
+
+                <p style="font-size:12px; margin-top:18px; line-height:1.8;">
+                    Your beauty favourites, carefully packed with love.
+                </p>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a href="index.html" class="logo footer-logo">VELORA
+                    <small>LITTLE LUXURIES. EVERYDAY RITUALS.</small>
+                </a>
+                <p>Thoughtful little luxuries for your everyday rituals.</p>
+            </div>
+            <div>
+                <h4>Explore</h4>
+                <a href="index.html#home">Home</a>
+                <a href="index.html#shop">Shop</a>
+            </div>
+            <div>
+                <h4>Discover</h4>
+                <a href="index.html#edits">The Edits</a>
+                <a href="index.html#beauty-box">Beauty Box</a>
+            </div>
+            <div class="footer-note">
+                <p>Little luxuries.<br><em>Everyday rituals.</em></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 VELORA. ALL RIGHTS RESERVED.</span>
+            <span>MADE WITH LOVE ✳</span>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+
+        try {
+            cart = JSON.parse(localStorage.getItem("veloraCart")) || [];
+            if (!Array.isArray(cart)) cart = [];
+        } catch (error) {
+            cart = [];
+        }
+
+        const productsContainer = document.getElementById("checkoutProducts");
+        const totalElement = document.getElementById("checkoutTotal");
+        const placeOrderBtn = document.getElementById("placeOrderBtn");
+        const checkoutForm = document.getElementById("checkoutForm");
+        const checkoutMessage = document.getElementById("checkoutMessage");
+
+        let total = 0;
+
+        if (cart.length === 0) {
+            productsContainer.innerHTML =
+                "<p>Your bag is empty. Please add products first.</p>";
+
+            placeOrderBtn.disabled = true;
+            checkoutMessage.textContent = "Your bag is empty. Return to the shop to continue.";
+        } else {
+            cart.forEach(item => {
+                const subtotal = Number(item.price) * Number(item.quantity);
+                total += subtotal;
+
+                const product = document.createElement("div");
+                product.className = "checkout-product";
+
+                const name = document.createElement("span");
+                name.textContent = `${item.name} × ${item.quantity}`;
+
+                const price = document.createElement("span");
+                price.textContent = "₹" + subtotal.toLocaleString("en-IN");
+
+                product.append(name, price);
+                productsContainer.appendChild(product);
+            });
+        }
+
+        totalElement.textContent = "₹" + total.toLocaleString("en-IN");
+
+        checkoutForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            if (!checkoutForm.reportValidity()) return;
+            if (cart.length === 0) return;
+
+            const orderId = "VEL" + Date.now().toString().slice(-7);
+
+            sessionStorage.setItem("veloraOrderId", orderId);
+            sessionStorage.setItem(
+                "veloraCustomerName",
+                document.getElementById("customerName").value.trim()
+            );
+
+            localStorage.removeItem("veloraCart");
+
+            window.location.href = "order-success.html";
+        });
+    </script>
+
+</body>
+</html>
